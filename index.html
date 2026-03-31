@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do you love me?</title>
+    <!-- Beautiful modern Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Quicksand:wght@600;700&display=swap"
+        rel="stylesheet">
+    <!-- Confetti Library for a magical celebration effect -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            /* Prevent text selection during frantic clicking */
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* Gorgeous Romantic Gradient Background */
+            background: linear-gradient(-45deg, #ff758c, #ff7eb3, #ff9a9e, #fad0c4);
+            background-size: 300% 300%;
+            animation: gradientBG 10s ease infinite;
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            /* Ensure moving button doesn't create scrollbars */
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Continuous Floating Background Hearts */
+        .floating-heart {
+            position: absolute;
+            top: 100vh;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 2rem;
+            animation: floatUp 6s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+            filter: drop-shadow(0 0 5px rgba(255, 117, 140, 0.5));
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-120vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+        /* Glassmorphism Card Design */
+        .card {
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            padding: 50px 40px;
+            border-radius: 35px;
+            box-shadow: 0 30px 60px rgba(255, 117, 140, 0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 95%;
+            z-index: 10;
+            animation: float 6s ease-in-out infinite;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        h1 {
+            color: #d63031;
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 25px;
+            font-size: 32px;
+            text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.8);
+            transition: opacity 0.3s ease;
+            height: 48px;
+            /* Fixed height to prevent layout shifts */
+        }
+
+        .img-container {
+            margin-bottom: 25px;
+            height: 150px;
+            /* Fixed height so changing image doesn't shift layout */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .img-container img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            animation: bounceIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: opacity 0.3s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.1); opacity: 0; }
+            60% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap; /* Proper alignment for multiple buttons */
+            gap: 15px;
+            min-height: 60px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            font-family: 'Poppins', sans-serif;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 8px 15px rgba(255, 117, 140, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Shine effect on buttons */
+        button::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0) 100%);
+            transform: rotate(30deg);
+            transition: all 0.5s;
+            opacity: 0;
+        }
+
+        button:hover::after {
+            opacity: 1;
+            transform: rotate(30deg) translate(50%, 50%);
+        }
+
+        #btn-yes {
+            background: linear-gradient(135deg, #ff4757 0%, #ff6b81 100%);
+            color: white;
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            /* Throbbing heartbeat animation for the YES button */
+            animation: heartbeat 1.5s infinite;
+            padding: 14px 35px;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        #btn-yes:hover {
+            animation: none;
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 30px rgba(255, 71, 87, 0.6);
+        }
+
+        .btn-no {
+            background: rgba(255, 255, 255, 0.9);
+            color: #747d8c;
+            border: 3px solid #f1f2f6;
+            animation: popIn 0.5s forwards;
+            flex: 0 1 auto;
+        }
+
+        .btn-no.hidden {
+            display: none !important;
+        }
+
+        #result-content {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        #result-message {
+            font-size: 42px;
+            color: #d63031;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+            margin: 20px 0 10px 0;
+            text-align: center;
+        }
+
+        #result-submessage {
+            font-size: 20px;
+            color: #2d3436;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            80% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 24px; height: 35px; }
+            button { padding: 10px 20px; font-size: 16px; }
+            #btn-yes { padding: 12px 25px; font-size: 18px; }
+            .card { padding: 35px 20px; }
+            #result-message { font-size: 32px; }
+            .img-container img { width: 120px; height: 120px; }
+            .img-container { height: 120px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card" id="card">
+        <div id="main-content">
+            <div class="img-container">
+                <!-- Cute starting GIF -->
+                <img id="cute-img" src="https://media.tenor.com/ZzwS2zJmNTAAAAAi/tkthao219-bubududu.gif"
+                    alt="Cute Bears">
+            </div>
+            <h1 id="question">Do you love me? 🥺</h1>
+            <div class="buttons" id="btn-container">
+                <button id="btn-yes">Yes ✨</button>
+                <button class="btn-no">No 💔</button>
+                <button class="btn-no">Nope 🙄</button>
+                <button class="btn-no">Never 🏃</button>
+                <button class="btn-no">No way 🙅</button>
+            </div>
+        </div>
+
+        <div id="result-content">
+            <!-- Haha laughing gif -->
+            <img src="https://media.tenor.com/HnWUqbGngBwAAAAi/cereal-spit.gif"
+                style="width: 150px; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.1);" alt="Laughing">
+            <div id="result-message">Happy April Fools! 🤡😂</div>
+            <div id="result-submessage">Did you really think I'd give you a choice? You totally fell for the illusion of free will! 💀💖</div>
+        </div>
+    </div>
+
+    <script>
+        // Feature: Generate continuous floating background hearts
+        function createBackgroundHearts() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            
+            // Randomly choose between heart styles
+            const styles = ['💖', '🤍', '❤', '💗'];
+            const chosen = styles[Math.floor(Math.random() * styles.length)];
+            heart.innerText = chosen;
+            
+            if (chosen === '❤') {
+                heart.style.color = Math.random() > 0.5 ? 'rgba(255, 255, 255, 0.4)' : 'rgba(255, 117, 140, 0.4)';
+            }
+            
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 3 + 4 + "s"; // 4-7 seconds
+            heart.style.fontSize = Math.random() * 1.5 + 1 + "rem"; // 1-2.5rem
+            
+            document.body.appendChild(heart);
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+        setInterval(createBackgroundHearts, 400);
+
+        const btnNos = document.querySelectorAll('.btn-no');
+        const btnYes = document.getElementById('btn-yes');
+        const question = document.getElementById('question');
+        const mainContent = document.getElementById('main-content');
+        const resultContent = document.getElementById('result-content');
+        const cuteImg = document.getElementById('cute-img');
+        const card = document.getElementById('card');
+
+        // Sad animations to cycle through as they click 'No' options
+        const gifs = [
+            "https://media.tenor.com/ZzwS2zJmNTAAAAAi/tkthao219-bubududu.gif", // Normal Happy
+            "https://media.tenor.com/yVqX-M2iFToAAAAi/dudu-bubu.gif", // Getting sad
+            "https://media.tenor.com/-A3x7zBv4lMAAAAi/tkthao219-bubududu.gif", // Crying
+            "https://media.tenor.com/5V3X45778gEAAAAi/crying.gif", // Very sad crying
+            "https://media.tenor.com/FwI0YofEqb8AAAAi/poke-cry.gif", // Super sad
+        ];
+
+        let clickedNoCount = 0;
+
+        // Hide specific negative buttons when clicked
+        function hideButton(btn) {
+            clickedNoCount++;
+            
+            // Hide the actual button that was clicked
+            btn.classList.add('hidden');
+
+            question.style.opacity = '0';
+            cuteImg.style.opacity = '0';
+
+            setTimeout(() => {
+                if (clickedNoCount < btnNos.length) {
+                    // Update text if they haven't exhausted NO options yet
+                    question.innerText = "Are you serious? Click YES! 😢";
+                    cuteImg.src = gifs[2]; // slightly crying gif
+                } else {
+                    // When all negative options are gone
+                    question.innerText = "You afford no choice! Just click YES! 😡💖";
+                    cuteImg.src = gifs[4]; // most crying gif
+                }
+                
+                question.style.opacity = '1';
+                cuteImg.style.opacity = '1';
+            }, 150);
+        }
+
+        // Attach events to all negative options
+        btnNos.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                hideButton(btn);
+            });
+
+            btn.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                hideButton(btn);
+            });
+        });
+
+        // "Yes" Button Magic ✨
+        btnYes.addEventListener('click', () => {
+            // Hide the question flow
+            mainContent.style.display = 'none';
+
+            // Show April Fools content
+            resultContent.style.display = 'flex';
+
+            // Stop regular float animation and scale up slightly
+            card.style.animation = 'none';
+            card.style.transform = 'scale(1.05)';
+            card.style.border = '4px solid #ff4757';
+            card.style.boxShadow = '0 30px 60px rgba(255, 71, 87, 0.4)';
+
+            // Launch Confetti Celebration
+            fireConfetti();
+        });
+
+        // Confetti logic using canvas-confetti
+        function fireConfetti() {
+            var duration = 3500;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                // Confetti from left
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff4757', '#ff6b81', '#ff7eb3', '#ffffff'] // Love theme colors
+                });
+                // Confetti from right
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff4757', '#ff6b81', '#ff7eb3', '#ffffff'] // Love theme colors
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+</body>
+
+</html>
